@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cilym1o1ej707"]
+
+[ext_resource type="Script" uid="uid://devxy60imtqg5" path="res://mesh_instance_3d.gd" id="1_465ea"]
+[ext_resource type="PackedScene" uid="uid://dg34lejslbhev" path="res://player.tscn" id="2_465ea"]
+[ext_resource type="ArrayMesh" uid="uid://bjr8gt216j3vs" path="res://addons/Trava Kolosok.obj" id="2_agf3m"]
+[ext_resource type="ArrayMesh" uid="uid://bmbev2xjx8kni" path="res://addons/rock1.obj" id="3_t6o0y"]
+[ext_resource type="ArrayMesh" uid="uid://bgudr2gruibed" path="res://addons/rock2.obj" id="4_l55jj"]
+[ext_resource type="ArrayMesh" uid="uid://dq73kuvd6lhg6" path="res://addons/rock3.obj" id="5_l0c7y"]
+[ext_resource type="ArrayMesh" uid="uid://b878yd4rfh1ak" path="res://addons/rock4.obj" id="6_65bs1"]
+[ext_resource type="ArrayMesh" uid="uid://bq4uqs2b5ysrp" path="res://addons/rock5.obj" id="7_ntmli"]
+[ext_resource type="ArrayMesh" uid="uid://2k26ip33nsry" path="res://addons/Tree low.obj" id="8_t6o0y"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_465ea"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_qv04m"]
+sky_material = SubResource("ProceduralSkyMaterial_465ea")
+
+[sub_resource type="Environment" id="Environment_jd0f3"]
+background_mode = 2
+sky = SubResource("Sky_qv04m")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2m5a4"]
+size = Vector2(20, 20)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_gaish"]
+data = PackedVector3Array(10, 0, 10, -10, 0, 10, 10, 0, -10, -10, 0, 10, -10, 0, -10, 10, 0, -10)
+
+[node name="Node3D" type="Node3D" unique_id=554488800]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=836630557]
+environment = SubResource("Environment_jd0f3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1751151111]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1527113836]
+mesh = SubResource("PlaneMesh_2m5a4")
+script = ExtResource("1_465ea")
+grass_mesh = ExtResource("2_agf3m")
+rock_meshes = Array[Mesh]([ExtResource("3_t6o0y"), ExtResource("4_l55jj"), ExtResource("5_l0c7y"), ExtResource("6_65bs1"), ExtResource("7_ntmli")])
+pine_mesh = ExtResource("8_t6o0y")
+oak_mesh = ExtResource("8_t6o0y")
+autumn_mesh = ExtResource("8_t6o0y")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=388825611]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=686393075]
+shape = SubResource("ConcavePolygonShape3D_gaish")
+
+[node name="1" parent="." unique_id=446370637 instance=ExtResource("2_465ea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
